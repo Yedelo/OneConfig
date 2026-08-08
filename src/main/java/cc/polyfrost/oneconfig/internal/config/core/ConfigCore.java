@@ -83,7 +83,7 @@ public class ConfigCore {
                 .scheduleAtFixedRate(
                         ConfigCore::saveAll,
                         0,
-                        30,
+                        60,
                         TimeUnit.SECONDS
                 );
     }
