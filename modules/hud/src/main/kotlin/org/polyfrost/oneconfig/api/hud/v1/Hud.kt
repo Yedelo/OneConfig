@@ -239,6 +239,11 @@ abstract class Hud(id: String, title: String, val category: Category) : Cloneabl
         relativeY = curY
     }
 
+    /**
+     * Whether this HUD should render or not.
+     */
+    open fun shouldRender(): Boolean = true
+
     @Switch(title = "Show in F3")
     var showInF3 = true
 

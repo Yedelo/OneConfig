@@ -193,6 +193,11 @@ object HudManager {
         override fun getText(): String = "mmrp\nmeow"
     }
 
+    private class ShouldShowTestHud: TextHud("should_show_test_hud", "Should Show Text Hud", Category.INFO, "") {
+        override fun getText(): String = "if there's more than 50 huds\ni'm out of here"
+        override fun shouldRender(): Boolean = activeInstances.size > 50
+    }
+
     init {
         Snapshot.registerApplyObserver { _, _ -> contentDirty = true }
 
@@ -200,6 +205,7 @@ object HudManager {
             register(DateTestHud())
             register(TimeTestHud())
             register(TextTestHud())
+            register(ShouldShowTestHud())
         }
     }
 
@@ -431,6 +437,7 @@ object HudManager {
     private fun isShown(hud: Hud): Boolean {
         if (!masterHudEnabled && !isEditing) return false
         if (hud is LegacyHudMarker) return false
+        if (!hud.shouldRender() && !isEditing) return false
         if (isGuiHidden && !isEditing) return false
         if (isDebugScreenVisible && !hud.showInF3) return false
         if (isTabListVisible && !hud.showInTab) return false
